@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+
+DEVICE=/sys/bus/usb/devices/7-6/bConfigurationValue
+
+if [[ ! -e "$DEVICE" ]]; then
+    echo "Touch Bar USB device not found"
+    exit 1
+fi
+
+echo 0 > "$DEVICE"
+sleep 2
+echo 2 > "$DEVICE"
+sleep 3

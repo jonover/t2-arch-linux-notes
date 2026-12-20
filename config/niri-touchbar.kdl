@@ -1,0 +1,10 @@
+// Add these bindings inside the binds {} block in:
+// ~/.config/niri/config.kdl
+
+XF86KbdBrightnessUp allow-when-locked=true {
+    spawn "brightnessctl" "--device=:white:kbd_backlight" "set" "5%+";
+}
+
+XF86KbdBrightnessDown allow-when-locked=true {
+    spawn "brightnessctl" "--device=:white:kbd_backlight" "set" "5%-";
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Recover Intel T2 Touch Bar display
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+Before=tiny-dfr.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/touchbar-recover
+
+[Install]
+WantedBy=graphical.target
